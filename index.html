@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-flavor="dairy-milk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a1259" />
+    <meta name="description" content="An unofficial, fan-made scroll-driven 3D experience of seven iconic Cadbury India bars." />
+    <title>Unwrapped — a fan-made Cadbury India 3D experience</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%AB%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <!-- Cinematic loader -->
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader__curtain loader__curtain--l"></div>
+      <div class="loader__curtain loader__curtain--r"></div>
+      <div class="loader__inner">
+        <p class="loader__eyebrow">A fan-made experience</p>
+        <div class="loader__word" aria-hidden="true">
+          <span class="loader__word-line">Indulge</span>
+          <span class="loader__word-fill">Indulge</span>
+          <i class="loader__front"></i>
+        </div>
+        <div class="loader__meta">
+          <span class="loader__pct"><b class="loader__num">000</b>%</span>
+          <span class="loader__msg">Melting the cocoa butter</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- One fixed WebGL canvas behind everything -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="nav__brand" href="#top" data-goto="top">Unwrapped<span>fan project</span></a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#unwrap" data-goto="#unwrap">Unwrap</a>
+        <a href="#flavors" data-goto="#flavors">The bars</a>
+        <a href="#varieties" data-goto="#varieties">Varieties</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 01 · HERO -->
+      <section class="chapter chapter--hero" data-section="hero" id="top">
+        <div class="stage">
+          <div class="stage__inner hero">
+            <div class="hero__copy">
+              <p class="eyebrow"><span>Cadbury India</span><i></i><span>3D experience</span></p>
+              <h1 class="display">
+                <span class="line"><span>Indulgence,</span></span>
+                <span class="line"><span><em>unwrapped.</em></span></span>
+              </h1>
+              <p class="lede">Scroll to tear into seven iconic bars — rendered in real 3D, one glossy square at a time.</p>
+              <button class="btn" data-goto="#flavors">Meet the bars <span aria-hidden="true">↓</span></button>
+            </div>
+            <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · UNWRAP -->
+      <section class="chapter chapter--unwrap" data-section="unwrap" id="unwrap">
+        <div class="stage">
+          <div class="stage__inner beats">
+            <article class="beat"><span class="beat__n">01</span><h2>Tear the foil.</h2><p>That crinkle, that shimmer — the very first moment of every bar.</p></article>
+            <article class="beat"><span class="beat__n">02</span><h2>Hear the snap.</h2><p>Solid, glossy, perfectly scored. Each square lets go clean.</p></article>
+            <article class="beat"><span class="beat__n">03</span><h2>Square by square.</h2><p>Embossed, raised, and built to melt the second it meets you.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · FLAVORS CAROUSEL -->
+      <section class="chapter chapter--flavors" data-section="flavors" id="flavors">
+        <div class="stage">
+          <div class="stage__inner carousel">
+            <div class="carousel__ghost" aria-hidden="true"><span></span></div>
+            <div class="carousel__head">
+              <p class="eyebrow"><span>Choose your bar</span></p>
+              <p class="counter"><b id="c-cur">01</b><span>/ 07</span></p>
+            </div>
+            <div class="carousel__hit" id="carousel-hit" aria-hidden="true"></div>
+            <div class="carousel__info">
+              <div class="carousel__col carousel__col--l">
+                <p class="desc" id="c-desc"></p>
+              </div>
+              <div class="carousel__col carousel__col--c">
+                <p class="kicker" id="c-kicker"></p>
+                <h2 class="name"><span id="c-name"></span></h2>
+                <p class="line" id="c-line"></p>
+              </div>
+              <div class="carousel__col carousel__col--r">
+                <ul class="notes" id="c-notes"></ul>
+              </div>
+            </div>
+            <div class="carousel__controls">
+              <button class="round" id="c-prev" aria-label="Previous bar">←</button>
+              <div class="dots" id="c-dots"></div>
+              <button class="round" id="c-next" aria-label="Next bar">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · VARIETIES -->
+      <section class="chapter chapter--varieties" data-section="varieties" id="varieties">
+        <div class="stage">
+          <div class="stage__inner varieties">
+            <div class="varieties__copy">
+              <p class="eyebrow"><span>More to love</span></p>
+              <h2 class="display display--md">More from <em id="v-name"></em></h2>
+              <p class="lede" id="v-line"></p>
+            </div>
+            <div class="varieties__grid" id="v-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · FINALE -->
+      <section class="chapter chapter--finale" data-section="finale" id="finale">
+        <div class="stage">
+          <div class="stage__inner finale">
+            <h2 class="display display--xl">Break off<br /><em>a piece.</em></h2>
+            <div class="finale__cta">
+              <button class="btn" data-goto="#flavors">Pick another bar</button>
+              <button class="btn btn--ghost" data-goto="top">Back to the top ↑</button>
+            </div>
+            <footer class="disclaimer">
+              <p><strong>Unofficial fan project.</strong> Not affiliated with, endorsed or sponsored by Cadbury, Mondelez International or Oreo. All trademarks, logos, brand names and product imagery belong to their respective owners and are used here for non-commercial, illustrative purposes only.</p>
+            </footer>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
